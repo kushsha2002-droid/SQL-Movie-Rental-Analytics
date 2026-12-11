@@ -55,13 +55,19 @@ FROM RENTAL_DURATION
 WHERE RENTAL_DURATION_DAYS = (SELECT MAX(RENTAL_DURATION_DAYS) FROM RENTAL_DURATION)
 ORDER BY MEM_LNAME, MEM_FNAME, MOVIE_TITLE;
 
--- 3. Members whose rental income (fees + late fees) is above the per-member average.
+-- 3. Members whose rental charges (base fees + assessed late fees on returned videos)
+--    exceed the average among members with rental activity. Outstanding late fees are excluded.
 WITH MEMBER_INCOME AS (
     SELECT
         M.MEM_NUM,
         M.MEM_LNAME,
         M.MEM_FNAME,
-        SUM(DR.DETAIL_FEE + ISNULL(DR.DETAIL_DAILYLATEFEE, 0)) AS RENTAL_INCOME
+        SUM(DR.DETAIL_FEE + CASE
+            WHEN DR.DETAIL_RETURNDATE > DR.DETAIL_DUEDATE
+                THEN DATEDIFF(DAY, DR.DETAIL_DUEDATE, DR.DETAIL_RETURNDATE)
+                     * ISNULL(DR.DETAIL_DAILYLATEFEE, 0)
+            ELSE 0
+        END) AS RENTAL_INCOME
     FROM MEMBERSHIP M
     JOIN RENTAL R        ON M.MEM_NUM = R.MEM_NUM
     JOIN DETAILRENTAL DR ON R.RENT_NUM = DR.RENT_NUM
