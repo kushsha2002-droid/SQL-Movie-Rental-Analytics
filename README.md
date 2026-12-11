@@ -2,7 +2,7 @@
 
 A relational database and set of analytical T-SQL queries for a movie rental business, built in SQL Server Management Studio (SSMS) as part of my M.S. in Business Analytics coursework at Suffolk University.
 
-## What it covers
+## Relational design and analysis
 - **Schema design:** six normalized tables (`PRICE`, `MOVIE`, `VIDEO`, `MEMBERSHIP`, `RENTAL`, `DETAILRENTAL`) with primary keys, a composite key on `DETAILRENTAL`, and foreign keys enforcing every relationship.
 - **Analytical queries:**
   1. Rental transactions above average in both video count and total fee (`GROUP BY` + `HAVING` with subqueries)
@@ -20,12 +20,11 @@ A relational database and set of analytical T-SQL queries for a movie rental bus
 | `sample_data.sql` | Invented sample data (8 members, 8 movies, 14 videos, 8 rentals) |
 | `queries.sql` | The four analysis queries |
 
-## How to run
-1. Open SSMS and create or select a database.
-2. Run `schema.sql`, then `sample_data.sql`.
-3. Run the queries in `queries.sql`.
+## Reproducibility
 
-## Expected results on the sample data
+SQL Server / SSMS, using an isolated database. Execute `schema.sql`, `sample_data.sql` and `queries.sql` in dependency order.
+
+## Expected analytical results (synthetic sample)
 - **Query 1:** rentals 5001, 5003 and 5007
 - **Query 2:** rental 5003 (8 days), all four videos
 - **Query 3:** members 301 and 302
