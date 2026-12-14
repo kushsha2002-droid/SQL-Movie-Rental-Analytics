@@ -1,6 +1,6 @@
 # MovieCo Rental Database: SQL Analysis
 
-A relational database and set of analytical T-SQL queries for a movie rental business, built in SQL Server Management Studio (SSMS) as part of my M.S. in Business Analytics coursework at Suffolk University.
+A relational database and set of analytical T-SQL queries for a movie rental business, built in SQL Server Management Studio (SSMS) as part of my M.S. in Business Analytics at Suffolk University.
 
 ## Relational design and analysis
 - **Schema design:** six normalized tables (`PRICE`, `MOVIE`, `VIDEO`, `MEMBERSHIP`, `RENTAL`, `DETAILRENTAL`) with primary keys, a composite key on `DETAILRENTAL`, and foreign keys enforcing every relationship.
